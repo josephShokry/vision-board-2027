@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027, The Year of Becoming</title>
+<meta name="claude:search" content="A handwritten collage vision board for 2027 with polaroid pictures you can swap for your own photos, goal checklists and Bible verses, in beige, corkboard or pink and gray styles.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9dfd0;--tex:none;--note:#fffaf0;--ink:#3c3026;--tape:#c9ac85b0;color-scheme:light}
+:root[data-style=cork]{--bg:#a8774b;--tex:radial-gradient(#0003 1px,transparent 2px),radial-gradient(#fff2 1px,transparent 2px);--note:#fdf8ea;--tape:#e8d9a8c0}
+:root[data-style=pink]{--bg:#e4e3e6;--note:#fff;--ink:#3d3a42;--tape:#eca9b8b0}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg) var(--tex);background-size:11px 11px,17px 17px;color:var(--ink);font:18px/1.3 'Patrick Hand',cursive;padding:16px}
+h1,h2,.verse,button{font-family:Caveat,cursive}
+header{text-align:center;background:var(--note);max-width:640px;margin:8px auto 28px;padding:16px;box-shadow:0 4px 12px #0003;transform:rotate(-.7deg)}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:.95}
+button{font-size:1.3rem;font-weight:700;background:var(--note);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:0 14px;margin:10px 3px 0;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--note)}
+main{max-width:1000px;margin:18px auto}
+[hidden]{display:none!important}
+nav,#styles,.turn{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#styles button{font-size:1rem}
+#msg,.credit{text-align:center;font-size:1rem;margin-top:8px}
+button[aria-current=page]{background:var(--ink);color:var(--note)}
+.spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+.collage.wide{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px}
+.turn{justify-content:space-between;margin-top:20px}
+h2{font-size:2rem;text-align:center;background:var(--c);color:#241d18;line-height:1.1;padding:4px 10px;width:fit-content;margin:0 auto 14px;transform:rotate(-1.5deg)}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pol{position:relative;background:#fff;color:#333;padding:8px 8px 4px;box-shadow:0 4px 10px #0004;text-align:center;cursor:pointer;transform:rotate(-2.5deg)}
+.pol:nth-child(2){transform:rotate(3deg);margin-top:16px}
+.collage:not(.wide) .pol:nth-child(3){grid-column:1/-1;width:64%;justify-self:center;transform:rotate(-1deg)}
+.pol::before{content:"";position:absolute;top:-10px;left:32%;width:36%;height:20px;background:var(--tape);transform:rotate(-3deg);z-index:1}
+[data-style=cork] .pol::before{left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:#c0392b;box-shadow:1px 3px 3px #0006}
+.pic{aspect-ratio:1;display:grid;place-content:center;font-size:4.6rem;background:color-mix(in srgb,var(--c) 45%,#fff);overflow:hidden}
+.pic b{font:700 1.5rem Caveat,cursive}
+.pic img{width:100%;height:100%;object-fit:cover;min-height:0}
+.pol:has(img) .pic{display:block}
+.pol input{position:absolute;opacity:0;width:1px;height:1px}
+.pol:focus-within,button:focus-visible,input:focus-visible{outline:3px solid #d9822b}
+.card{background:var(--note);padding:12px 16px;margin-top:14px;box-shadow:0 3px 8px #0003;transform:rotate(.6deg)}
+ul{list-style:none;padding:0}
+li label{display:flex;gap:10px;padding:5px 0;cursor:pointer}
+[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--c)}
+:checked+span{text-decoration:line-through;opacity:.6}
+.verse{font-size:1.4rem;line-height:1.15;margin-top:12px;padding:10px 14px;background:var(--note);border-left:8px solid var(--c);transform:rotate(-1deg)}
+.verse small{display:block;font:1rem 'Patrick Hand',cursive;text-align:right}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Pages"></nav>
+<div id="styles"><button data-s="beige">Beige collage</button><button data-s="cork">Corkboard</button><button data-s="pink">Pink and gray</button></div>
+<p id="msg" role="status">Tap any picture to put your own photo there.</p>
+<main id="board"></main>
+<p class="credit">Stock photos from Unsplash</p>
+<script>
+const pages=[
+['Career & financial independence','#e2a84b','Commit your deeds to the LORD, and your plans shall succeed.','Proverbs 16:3',
+'<path d="M15 40h70v45H15zM37 40V28h26v12M15 58h70"/><path d="M70 30l15-18m0 0h-13m13 0v13"/>',
+['Land my first full-time technical job with a monthly salary above 20,000 EGP.','Increase my monthly income toward 40,000 EGP.','Work toward a bank balance of 500,000 EGP by the end of 2027.','Launch a tech startup and work toward acquiring my first paying customer, even if the startup ultimately fails.','Become a teaching assistant for at least one university or technical course.','Complete at least two books related to software engineering, business, or personal finance.']],
+['Spiritual life & service','#9b86c9','But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well.','Matthew 6:33',
+'<path d="M50 8v30M38 19h24"/><path d="M12 55q20-10 38 4q18-14 38-4v30q-20-8-38 4q-18-12-38-4zM50 59v30"/>',
+['Pray at night at least five days a week.','Read the entire New Testament by December 31.','Dedicate consistent time to preparing for church volunteering and serving the children.','Work intentionally on overcoming the personal sin I struggle with, through prayer, accountability, and practical boundaries.','Attend at least one spiritual retreat during the year.']],
+['Health & self-awareness','#7bb58a','Or don’t you know that your body is a temple of the Holy Spirit who is in you, whom you have from God?','1 Corinthians 6:19',
+'<path d="M50 85C5 55 12 18 34 20q11 1 16 13q5-12 16-13c22-2 29 35-16 65z"/><path d="M20 52h18l7-14 9 28 7-14h19"/>',
+['Join a gym and exercise at least twice a week.','Maintain a consistent sleeping routine on most days.','Learn more about nutrition and develop healthier eating habits.','Spend time each week reflecting on my emotions, decisions, and behavior.','Learn how to manage stress and become more emotionally resilient.']],
+['Relationships & social life','#e58b86','A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another.','John 13:34',
+'<circle cx="32" cy="30" r="13"/><circle cx="68" cy="30" r="13"/><path d="M10 85q2-35 22-35t20 35M48 85q0-35 20-35t22 35"/>',
+['Give my family intentional, undistracted time every week.','Join at least one activity or community outside church.','Initiate social outings rather than always waiting for invitations.','Improve my confidence in conversations and meeting new people.']],
+['Hobbies & enjoyment','#69aecd','For everything there is a season, and a time for every purpose under heaven.','Ecclesiastes 3:1',
+'<circle cx="30" cy="62" r="22"/><path d="M30 52l10 7-4 12H24l-4-12zM68 70V18l22-6v50"/><ellipse cx="60" cy="71" rx="9" ry="7"/><ellipse cx="82" cy="63" rx="9" ry="7"/>',
+['Play at least one organized football match.','Learn to play the piano well enough to perform three complete songs.','Dedicate at least one hour each week to a hobby purely for enjoyment.','Try at least two new activities during the year.','Create memorable experiences instead of spending all my free time studying or working.']],
+['Lifestyle & personal independence','#d99b6c','And whatever you do, work heartily, as for the Lord, and not for men.','Colossians 3:23',
+'<path d="M12 48L50 14l38 34M22 40v46h56V40M41 86V60h18v26"/>',
+['Buy at least one elegant outfit that I genuinely feel confident wearing.','Improve my grooming and personal appearance.','Learn to prepare at least five complete meals independently.','Develop a consistent weekly routine for cleaning and organizing my space.','Improve my money management, budgeting, and saving habits.','Become more independent in handling everyday responsibilities.']],
+['The person I want to become','#c7b84f','He who began a good work in you will complete it until the day of Jesus Christ.','Philippians 1:6',
+'<path d="M50 90V45M50 62q-30 2-32-26q30-2 32 26M50 50q0-32 34-34q2 32-34 34M22 90h56"/>',
+['Financially independent and professionally established.','Closer to God and more committed to serving others.','Physically healthier and more disciplined.','Socially confident and emotionally mature.','Capable of building something of my own.','Someone who knows how to enjoy life, not just work toward the next achievement.']]
+];
+const u=id=>`https://images.unsplash.com/photo-${id}?w=700&q=70&auto=format&fit=crop`;
+const art=[
+[['1498050108023-c5249f4df085','Dream job'],['1555066931-4365d14bab8c','My startup'],['','Me at work']],
+[['1469228252629-cbe7cb7db2c8','The New Testament'],['','Me serving'],['','My church']],
+[['1517836357463-d25dfeac3438','Gym days'],['1581009146145-b5ef050c2e1e','Getting stronger'],['','Me, healthier']],
+[['1543807535-eceef0bc6599','Friends'],['','Me and my family'],['','Me and my friends']],
+[['1519516806580-c11fe89bd47f','Match day'],['1589666629225-750e2f7875f5','Three songs'],['1775654792298-797c44f5d439','Try something new']],
+[['1541614101331-1a5a3a194e92','Cooking my meals'],['','My outfit'],['','Me, independent']],
+[['1454942901704-3c44c11b2ad1','Keep climbing'],['','Me today'],['','Me in December']]];
+const slugs=['home','career','faith','health','people','hobbies','lifestyle','becoming'];
+const tabs=['Cover','Career','Faith','Health','People','Hobbies','Lifestyle','Becoming'];
+const store={get(k){try{return localStorage.getItem('vb27-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('vb27-'+k,v);return true}catch(e){return false}}};
+const pol=(key,id,cap)=>`<label class="pol"><div class="pic" data-k="${key}">${id?`<img src="${u(id)}" alt="${cap}">`:'<b>+ add photo</b>'}</div><span>${cap}</span><input type="file" accept="image/*" aria-label="Choose a photo for ${cap}"></label>`;
+const jer=`<blockquote class="verse">“For I know the thoughts that I think toward you,” says the LORD, “thoughts of peace, and not of evil, to give you hope and a future.”<small>Jeremiah 29:11</small></blockquote>`;
+const cover=`<section data-page="home" style="--c:#e2a84b"><header><h1>2027<br>The Year of Becoming</h1><p>Build a career. Strengthen my faith. Become independent. Enjoy my life.</p><p id="total"></p><button data-go="career">Start my year →</button></header>
+<div class="collage wide">${[['1454942901704-3c44c11b2ad1','Become'],['','Me'],['1498050108023-c5249f4df085','Build'],['1469228252629-cbe7cb7db2c8','Believe'],['1517836357463-d25dfeac3438','Grow'],['1589666629225-750e2f7875f5','Enjoy']].map((x,i)=>pol('cover'+i,x[0],x[1])).join('')}</div>${jer}</section>`;
+board.innerHTML=cover+pages.map(([title,c,v,ref,,goals],p)=>`<section data-page="${slugs[p+1]}" style="--c:${c}"><h2>${title}</h2>
+<div class="spread"><div class="collage">${art[p].map((a,n)=>pol('p'+p+'-'+n,a[0],a[1])).join('')}</div>
+<div><div class="card">${p==6?'<p>By December 2027, I want to be:</p>':''}<ul>${goals.map((g,i)=>`<li><label><input type="checkbox" data-k="${p}-${i}"><span>${g}</span></label></li>`).join('')}</ul></div>
+<blockquote class="verse">“${v}”<small>${ref}</small></blockquote></div></div>
+<div class="turn"><button data-go="${slugs[p]}">← Back</button><button data-go="${slugs[(p+2)%8]}">${p==6?'Back to the cover':'Next →'}</button></div></section>`).join('');
+nav.innerHTML=slugs.map((k,i)=>`<button data-go="${k}">${tabs[i]}</button>`).join('');
+function show(){
+  const k=slugs.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  board.querySelectorAll('[data-page]').forEach(x=>x.hidden=x.dataset.page!=k);
+  nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==k?'page':'false'));
+  scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+addEventListener('hashchange',show);show();
+const boxes=[...board.querySelectorAll('[type=checkbox]')];
+const count=()=>total.textContent=`${boxes.filter(b=>b.checked).length} of ${boxes.length} goals done`;
+boxes.forEach(b=>{b.checked=store.get(b.dataset.k)=='1';b.onchange=()=>{store.set(b.dataset.k,b.checked?'1':'0');count()}});
+board.querySelectorAll('.pol').forEach(el=>{
+  const pic=el.querySelector('.pic'),key=pic.dataset.k;
+  const put=src=>{const i=new Image();i.src=src;i.alt='';pic.replaceChildren(i)};
+  const saved=store.get(key);if(saved)put(saved);
+  el.querySelector('input').onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const url=URL.createObjectURL(file),i=new Image();
+    i.onload=()=>{
+      const k=Math.min(1,600/Math.max(i.width,i.height)),cv=document.createElement('canvas');
+      cv.width=i.width*k;cv.height=i.height*k;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);
+      const d=cv.toDataURL('image/jpeg',.8);put(d);URL.revokeObjectURL(url);
+      msg.textContent=store.set(key,d)?'Photo added.':'Photo added, but this browser couldn’t save it.';
+    };
+    i.onerror=()=>msg.textContent='That file couldn’t be read. Try a JPG or PNG.';
+    i.src=url;
+  };
+});
+const btns=[...document.querySelectorAll('[data-s]')];
+const style=s=>{document.documentElement.dataset.style=s;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));store.set('style',s)};
+btns.forEach(b=>b.onclick=()=>style(b.dataset.s));
+style(store.get('style')||'beige');count();
+</script>
+</body>
+</html>
